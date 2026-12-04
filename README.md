@@ -1,5 +1,10 @@
 # ma-isac-sim-data
 # Generates physics-grounded synthetic channels, spatial grids, or sensing/localization datasets (including Sionna/ray-tracing or parameterized wireless scenarios) and saves compact formats (.npz / HDF5) without bloating Git.
+
+# | Script | Scenarios | Grid / Layouts | Device | Runtime | Notes |
+# | :--- | :---: | :---: | :---: | :---: | :--- |
+# | `generate_toy_grid.py` | 200 | 16x16 / 64 | CPU | 1.66 s | Single-path steering grid; saved as compressed `.npz` outside Git |
+# | `generate_multipath_isac_grid.py` | 200 | 16x16 / 64 | CPU | 1.63 s | Includes `target_ranges_m` & `mp_angles` (4 multipath paths by default); saved outside Git |
 import argparse
 import os
 import numpy as np
