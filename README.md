@@ -1,10 +1,20 @@
 # ma-isac-sim-data
 # Generates physics-grounded synthetic channels, spatial grids, or sensing/localization datasets (including Sionna/ray-tracing or parameterized wireless scenarios) and saves compact formats (.npz / HDF5) without bloating Git.
 
-# | Script | Scenarios | Grid / Layouts | Device | Runtime | Notes |
-# | :--- | :---: | :---: | :---: | :---: | :--- |
-# | `generate_toy_grid.py` | 200 | 16x16 / 64 | CPU | 1.66 s | Single-path steering grid; saved as compressed `.npz` outside Git |
-# | `generate_multipath_isac_grid.py` | 200 | 16x16 / 64 | CPU | 1.63 s | Includes `target_ranges_m` & `mp_angles` (4 multipath paths by default); saved outside Git |
+| Script | Scenarios | Grid / Layouts | Device | Runtime | Notes |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| `generate_toy_grid.py` | 200 | 16x16 / 64 | CPU | 1.66 s | Single-path steering grid; saved as compressed `.npz` outside Git |
+| `generate_multipath_isac_grid.py` | 200 | 16x16 / 64 | CPU | 1.63 s | Includes `target_ranges_m` & `mp_angles` (4 multipath paths by default); saved outside Git |
+
+## Related Repos
+* **[`ma-isac-benchmarks`](https://github.com/hardik161718-eng/ma-isac-benchmarks)**: Compares classical/baseline optimization against neural surrogates for movable-antenna ISAC placement.
+* **[`ma-isac-sim-data`](https://github.com/hardik161718-eng/ma-isac-sim-data)**: Generates synthetic single-path and multi-path movable-antenna ISAC spatial grid datasets (`.npz`) outside Git.
+* **[`reconfig-array-recon`](https://github.com/hardik161718-eng/reconfig-array-recon)**: Evaluates sparse antenna position sampling against full-grid spatial channel reconstruction.
+
+## Status
+* **v0.1:** Core prototype scripts and initial baselines are working across the three repositories, with large datasets and checkpoints excluded via `.gitignore`.
+* **Next:** Run an end-to-end smoke test to fill benchmark tables, refine documentation, and share for early feedback.
+
 import argparse
 import os
 import numpy as np
